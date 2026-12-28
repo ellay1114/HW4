@@ -25,6 +25,13 @@ public class TransportShip extends myAbstractSpaceship {
     }
 
     @Override
+    public String toString() {
+        return super.toString() + "\n"
+                + "\tCargoCapacity=" + getCargoCapacity() + "\n"
+                + "\tPassengerCapacity=" + getPassengerCapacity();
+    }
+
+    @Override
     public int getAnnualMaintenanceCost() {
         return BASE_COST + CARGO_COST * cargoCapacity + PASSENGER_COST * passengerCapacity;
     }

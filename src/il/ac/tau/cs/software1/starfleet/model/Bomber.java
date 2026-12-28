@@ -26,6 +26,12 @@ public class Bomber extends myAbstractBattleship {
     }
 
     @Override
+    public String toString() {
+        return super.toString() + "\n"
+                + "\tNumberOfTechnicians=" + getNumberOfTechnicians();
+    }
+
+    @Override
     public int getAnnualMaintenanceCost() {
         int weaponsCost = this.getWeapon().stream().mapToInt(Weapon::getAnnualMaintenanceCost).sum();
         return BASE_COST + weaponsCost * (10 - numberOfTechnicians) / 10;

@@ -16,6 +16,12 @@ abstract class myAbstractBattleship extends myAbstractSpaceship {
         this.weapons = weapons;
     }
 
+    @Override
+    public String toString() {
+        return super.toString() + "\n"
+                + "\tWeaponArray=" + getWeapon().toString();
+    }
+
     public List<Weapon> getWeapon() {
         return this.weapons;
     }
