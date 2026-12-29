@@ -6,6 +6,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class StarfleetManager {
 
@@ -30,7 +31,7 @@ public class StarfleetManager {
                 return result;
             }
 
-			// Ascending order by name
+            // Ascending order by name
             return a.getName().compareTo(b.getName());
         });
 
@@ -42,9 +43,10 @@ public class StarfleetManager {
      * number of instances created for each type as values
      */
     public static Map<String, Integer> getInstanceNumberPerClass(Collection<Spaceship> fleet) {
-        // TODO (Question 5): implement
-        return null;
-
+        return fleet.stream()
+                .collect(Collectors.groupingBy(
+                        spaceship -> spaceship.getClass().getSimpleName(),
+                        Collectors.summingInt(spaceship -> 1)));
     }
 
     /**
