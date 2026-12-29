@@ -62,9 +62,11 @@ public class StarfleetManager {
      * on any ship
      */
     public static Set<String> getFleetWeaponNames(Collection<Spaceship> fleet) {
-        // TODO (Question 7): implement
-        return null;
-
+        return fleet.stream()
+                .filter(spaceship -> spaceship instanceof myAbstractBattleship)
+                .flatMap(battleship -> ((myAbstractBattleship) battleship).getWeapon().stream())
+                .map(Weapon::getName)
+                .collect(Collectors.toSet());
     }
 
     /*
@@ -103,9 +105,22 @@ public class StarfleetManager {
 	 * Ships that have no officers are ignored.
      */
     public static Map<Officer, Spaceship> getHighestRankingOfficerPerShip(Collection<Spaceship> fleet) {
-        // TODO (Question 8): implement
-        return null;
+        return fleet.stream()
+                .map(spaceship -> Map.entry(spaceship, getOfficers(spaceship.getCrewMembers())))
+                .filter(entry -> !entry.getValue().isEmpty())
+                .map(entry -> Map.entry(getHighestRanking(entry.getValue()), entry.getKey()))
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+    }
 
+    private static Officer getHighestRanking(Set<Officer> officers) {
+        return officers.stream().max((a, b) -> a.getRank().compareTo(b.getRank())).orElse(null);
+    }
+
+    private static Set<Officer> getOfficers(Set<? extends CrewMember> crewMembers) {
+        return crewMembers.stream()
+                .filter(member -> member instanceof Officer)
+                .map(member -> (Officer) member)
+                .collect(Collectors.toSet());
     }
 
     /*
