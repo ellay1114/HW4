@@ -45,16 +45,14 @@ public class StarfleetController {
 
     // The user filled the "Commission Ship" form
     public void commission(ShipForm form) {
-        if (form.name == null) {
+        if (form.name == null || form.name.isEmpty() || form.name.isBlank()) {
             view.showError("A ship must have a name");
             return;
         }
 
         Spaceship ship = ShipFactory.create(form);
-        int beforeAdd = fleet.getShips().size();
-        fleet.add(ship);
 
-        if (beforeAdd == fleet.getShips().size()) {
+        if (!fleet.add(ship)) {
             view.showError(String.format("The fleet already has a ship named %s", ship.getName()));
             return;
         }
