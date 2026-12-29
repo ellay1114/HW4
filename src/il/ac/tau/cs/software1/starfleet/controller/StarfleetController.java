@@ -1,8 +1,8 @@
 package il.ac.tau.cs.software1.starfleet.controller;
 
-import il.ac.tau.cs.software1.starfleet.StarfleetReport;
 import il.ac.tau.cs.software1.starfleet.model.*;
 import il.ac.tau.cs.software1.starfleet.view.*;
+import java.util.List;
 
 /*
  * The controller of Starfleet Command: it connects the model (a Fleet) with the view.
@@ -13,35 +13,45 @@ import il.ac.tau.cs.software1.starfleet.view.*;
  */
 public class StarfleetController {
 
-	private Fleet fleet;
-	private StarfleetView view;
+    private Fleet fleet;
+    private StarfleetView view;
 
-	public StarfleetController(Fleet fleet, StarfleetView view) {
-		this.fleet = fleet;
-		this.view = view;
+    public StarfleetController(Fleet fleet, StarfleetView view) {
+        this.fleet = fleet;
+        this.view = view;
 
-		// TODO (Question 13): add a listener to the fleet, and show the fleet in the view
+        this.fleet.addListener(() -> refresh());
 
-		// TODO (Question 14): set the three callbacks of the view
-	}
+        // TODO (Question 14): set the three callbacks of the view
+		
+        refresh();
+    }
 
-	// Shows the current state of the fleet in the view: the ships, and the status line
-	public void refresh() {
-		// TODO (Question 13): implement
-	}
+    // Shows the current state of the fleet in the view: the ships, and the status line
+    public void refresh() {
+        List<Spaceship> ships = fleet.getShips();
+        view.showShips(ships);
 
-	// The user filled the "Commission Ship" form
-	public void commission(ShipForm form) {
-		// TODO (Question 14): implement
-	}
+        String status = String.format("Ships: %d | Crew members: %d | Annual maintenance cost: %d",
+                ships.size(),
+                StarfleetManager.getTotalNumberOfFleetCrewMembers(ships),
+                StarfleetManager.getTotalMaintenanceCost(ships)
+        );
+        view.showStatus(status);
+    }
 
-	// The user asked to decommission the given ship (null if no ship was selected)
-	public void decommission(Spaceship ship) {
-		// TODO (Question 14): implement
-	}
+    // The user filled the "Commission Ship" form
+    public void commission(ShipForm form) {
+        // TODO (Question 14): implement
+    }
 
-	// The user asked for the official fleet report
-	public void report() {
-		// TODO (Question 14): implement
-	}
+    // The user asked to decommission the given ship (null if no ship was selected)
+    public void decommission(Spaceship ship) {
+        // TODO (Question 14): implement
+    }
+
+    // The user asked for the official fleet report
+    public void report() {
+        // TODO (Question 14): implement
+    }
 }
