@@ -12,43 +12,44 @@ import java.util.List;
  */
 public class Fleet {
 
-	// The ships of the fleet, in the order in which they were added
-	private List<Spaceship> ships = new ArrayList<>();
+    // The ships of the fleet, in the order in which they were added
+    private List<Spaceship> ships = new ArrayList<>();
+    private List<FleetListener> listeners = new ArrayList<>();
 
-	// TODO (Question 11): add a private field that holds the listeners of this fleet
+    // Adds the given ship to the fleet, unless the fleet already has a ship that is equal to it.
+    // Returns true if the ship was added.
+    public boolean add(Spaceship ship) {
+        if (ships.contains(ship)) {
+            return false;
+        }
+        ships.add(ship);
+        notifyListeners();
+        return true;
+    }
 
-	// Adds the given ship to the fleet, unless the fleet already has a ship that is equal to it.
-	// Returns true if the ship was added.
-	public boolean add(Spaceship ship) {
-		if (ships.contains(ship)) {
-			return false;
-		}
-		ships.add(ship);
-		notifyListeners();
-		return true;
-	}
+    // Removes the given ship from the fleet. Returns true if the ship was in the fleet.
+    public boolean remove(Spaceship ship) {
+        if (!ships.remove(ship)) {
+            return false;
+        }
+        notifyListeners();
+        return true;
+    }
 
-	// Removes the given ship from the fleet. Returns true if the ship was in the fleet.
-	public boolean remove(Spaceship ship) {
-		if (!ships.remove(ship)) {
-			return false;
-		}
-		notifyListeners();
-		return true;
-	}
+    // Returns a new list with the ships of the fleet, in the order in which they were added
+    public List<Spaceship> getShips() {
+        return new ArrayList<>(ships);
+    }
 
-	// Returns a new list with the ships of the fleet, in the order in which they were added
-	public List<Spaceship> getShips() {
-		return new ArrayList<>(ships);
-	}
+    // Adds a listener: from now on, it is called after every change of the fleet
+    public void addListener(FleetListener listener) {
+        listeners.add(listener);
+    }
 
-	// Adds a listener: from now on, it is called after every change of the fleet
-	public void addListener(FleetListener listener) {
-		// TODO (Question 11): implement
-	}
-
-	// Calls all the listeners of the fleet, in the order in which they were added
-	private void notifyListeners() {
-		// TODO (Question 11): implement
-	}
+    // Calls all the listeners of the fleet, in the order in which they were added
+    private void notifyListeners() {
+        for (FleetListener listener : listeners) {
+            listener.fleetChanged();
+        }
+    }
 }
