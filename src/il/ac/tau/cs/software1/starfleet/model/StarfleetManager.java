@@ -54,9 +54,7 @@ public class StarfleetManager {
      * of maintenance costs of all the fleet's ships)
      */
     public static int getTotalMaintenanceCost(Collection<Spaceship> fleet) {
-        // TODO (Question 6): implement
-        return 0;
-
+        return fleet.stream().mapToInt(Spaceship::getAnnualMaintenanceCost).sum();
     }
 
     /**
