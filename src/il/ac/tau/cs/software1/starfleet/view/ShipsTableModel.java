@@ -1,11 +1,9 @@
 package il.ac.tau.cs.software1.starfleet.view;
 
+import il.ac.tau.cs.software1.starfleet.model.Spaceship;
 import java.util.ArrayList;
 import java.util.List;
-
 import javax.swing.table.AbstractTableModel;
-
-import il.ac.tau.cs.software1.starfleet.model.Spaceship;
 
 /*
  * The table model of the table of ships: it tells the table (a JTable) what to show in every
@@ -58,15 +56,32 @@ public class ShipsTableModel extends AbstractTableModel {
 	// Returns the number of rows of the table
 	@Override
 	public int getRowCount() {
-		// TODO (Question 12): implement
-		return 0;
+		return ships.size();
 	}
 
 	// Returns the value that the table shows in the given row and column. The columns are
 	// described by COLUMN_NAMES, and the value of a column is of the class in COLUMN_CLASSES.
 	@Override
 	public Object getValueAt(int row, int column) {
-		// TODO (Question 12): implement
-		return null;
+		Spaceship ship = getShipAt(row);
+		String columnName = getColumnName(column);
+		switch (columnName) {
+			case "Name":
+				return ship.getName();
+			case "Class":
+				return ship.getClass().getSimpleName();
+			case "Commissioned":
+				return ship.getCommissionYear();
+			case "Max. Speed":
+				return ship.getMaximalSpeed();
+			case "Fire Power":
+				return ship.getFirePower();
+			case "Crew":
+				return ship.getCrewMembers().size();
+			case "Annual Maintenance":
+				return ship.getAnnualMaintenanceCost();
+			default:
+				throw new AssertionError();
+		}
 	}
 }
