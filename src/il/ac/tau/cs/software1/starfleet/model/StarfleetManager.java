@@ -130,8 +130,25 @@ public class StarfleetManager {
 	 * number of occurrences are sorted ascendingly by rank. Ranks that no officer has are not included.
      */
     public static List<Map.Entry<OfficerRank, Integer>> getOfficerRanksSortedByPopularity(Collection<Spaceship> fleet) {
-        // TODO (Question 9): implement
-        return null;
+        return fleet.stream()
+                .flatMap(spaceship -> getOfficers(spaceship.getCrewMembers()).stream())
+                .filter(officer -> officer != null)
+                .collect(Collectors.groupingBy(
+                        officer -> officer.getRank(),
+                        Collectors.summingInt(officer -> 1)))
+                .entrySet()
+                .stream()
+                .sorted((entry1, entry2) -> {
+                    int result = entry1.getValue().compareTo(entry2.getValue());
+                    if (result != 0) {
+                        // Sort by the number of officers
+                        return result;
+                    }
+
+                    // Sort by rank in ascending order
+                    return entry1.getKey().compareTo(entry2.getKey());
+                })
+                .toList();
     }
 
 }
